@@ -1,0 +1,117 @@
+/* ============================================================
+   TruckGo — Obsidian & Gilt Design System
+   Generated from Stitch MCP • Cinematic Dark Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap');
+
+/* ── Color Tokens ─────────────────────────────────────────── */
+:root {
+  /* Surface Scale */
+  --bg:                    #0e0e13;
+  --surface:               #131318;
+  --surface-low:           #1b1b20;
+  --surface-mid:           #1f1f25;
+  --surface-high:          #2a292f;
+  --surface-highest:       #35343a;
+  --surface-bright:        #39383e;
+
+  /* Gold — Primary */
+  --gold:                  #e5c487;
+  --gold-deep:             #c8a96e;
+  --gold-dim:              #e3c285;
+  --gold-fixed:            #ffdea3;
+  --gold-glow:             rgba(200, 169, 110, 0.25);
+  --gold-glow-strong:      rgba(200, 169, 110, 0.5);
+
+  /* Chrome — Secondary */
+  --chrome:                #c6c6c6;
+  --chrome-bright:         #e2e2e2;
+  --chrome-dim:            #c4c6cc;
+
+  /* Text */
+  --text-primary:          #e4e1e9;
+  --text-secondary:        #d0c5b5;
+  --text-muted:            #998f81;
+  --text-on-gold:          #402d00;
+
+  /* Outline */
+  --outline:               #998f81;
+  --outline-variant:       rgba(77, 70, 58, 0.15);
+
+  /* Typography */
+  --font-display:          'Bebas Neue', 'Space Grotesk', sans-serif;
+  --font-editorial:        'Cormorant Garamond', Georgia, serif;
+  --font-heading:          'Space Grotesk', sans-serif;
+  --font-body:             'Manrope', sans-serif;
+
+  /* Warm Taupe — Obsidian Assembly Accent */
+  --taupe:                 #c5a882;
+  --taupe-warm:            #b89066;
+  --taupe-light:           #d4bb9a;
+  --taupe-dim:             #8a7055;
+  --taupe-glow:            rgba(197, 168, 130, 0.2);
+  --obsidian-circle:       radial-gradient(ellipse at center, #1a1410 0%, #0d0c0b 50%, #050403 100%);
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+  --space-4xl: 8rem;
+
+  /* Border radius */
+  --radius-sm:  0.25rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --ease-premium:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring:   cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --duration-fast: 200ms;
+  --duration-mid:  400ms;
+  --duration-slow: 700ms;
+
+  /* Shadows / Glows */
+  --shadow-ambient: 0 8px 40px rgba(0, 0, 0, 0.35);
+  --glow-gold:      0 0 30px rgba(200, 169, 110, 0.3), 0 0 60px rgba(200, 169, 110, 0.1);
+  --glow-gold-btn:  0 0 20px rgba(229, 196, 135, 0.6), 0 4px 20px rgba(200, 169, 110, 0.4);
+}
+
+/* ── Gradient Utilities ───────────────────────────────────── */
+.grad-gold        { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%); }
+.grad-surface     { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%); }
+.grad-hero        { background: linear-gradient(180deg, transparent 0%, rgba(14,14,19,0.6) 50%, var(--bg) 100%); }
+.text-grad-gold   { background: linear-gradient(135deg, var(--gold-fixed) 0%, var(--gold) 60%, var(--gold-deep) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ── Editorial / Obsidian Utilities ───────────────────────── */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px var(--gold-deep);
+  color: transparent;
+}
+.text-stroke-taupe {
+  -webkit-text-stroke: 1px var(--taupe-dim);
+  color: transparent;
+}
+.font-editorial { font-family: var(--font-editorial); }
+
+/* ── Base Reset ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }

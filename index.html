@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruckGo — Built to Dominate the Road | Premium Trucks & Parts</title>
+  <meta name="description" content="TruckGo showcases the world's most powerful and premium trucks — Mercedes Actros, Volvo FH16, Scania R730 — alongside elite parts and accessories. Engineered for those who command the road." />
+  <meta name="keywords" content="premium trucks, Mercedes Actros, Volvo FH16, Scania R730, truck parts, accessories, heavy trucks" />
+  <meta property="og:title" content="TruckGo — Built to Dominate the Road" />
+  <meta property="og:description" content="The world's most commanding trucks and elite parts, showcased in cinematic style." />
+  <meta property="og:type" content="website" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- tsParticles -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE LOADER
+═══════════════════════════════════════════════════════════ -->
+<div class="page-loader" id="loader">
+  <div class="loader-logo">TRUCKGO</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     OBSIDIAN MENU OVERLAY
+═══════════════════════════════════════════════════════════ -->
+<div class="obsidian-overlay" id="obsidianOverlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="obsidian-overlay-bg" aria-hidden="true"></div>
+
+  <!-- Obsidian Stone Circle -->
+  <div class="obsidian-circle" aria-hidden="true">
+    <div class="obsidian-circle-inner"></div>
+    <svg class="obsidian-circle-arc" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(197,168,130,0.15)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Close button -->
+  <button class="obsidian-close" id="obsidianClose" aria-label="Close menu">
+    <span></span><span></span>
+  </button>
+
+  <!-- Nav Links -->
+  <nav class="obsidian-nav" aria-label="Overlay navigation">
+    <ul class="obsidian-nav-list" role="list">
+      <li class="obsidian-nav-item"><a href="#fleet" class="obsidian-nav-link" id="ovFleet">Fleet</a></li>
+      <li class="obsidian-nav-item"><a href="#parts" class="obsidian-nav-link" id="ovParts">Parts</a></li>
+      <li class="obsidian-nav-item"><a href="#specs" class="obsidian-nav-link" id="ovSpecs">Specs</a></li>
+      <li class="obsidian-nav-item"><a href="#gallery" class="obsidian-nav-link" id="ovGallery">Gallery</a></li>
+      <li class="obsidian-nav-item"><a href="#contact" class="obsidian-nav-link" id="ovContact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="obsidian-nav-cta" id="ovCta">Get a Quote →</a>
+  </nav>
+
+  <!-- Overlay margin label -->
+  <div class="obsidian-overlay-label" aria-hidden="true">Est. 2010 · Premium Fleet Solutions</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════════════ -->
+<header>
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" id="navLogo">
+      TRUCK<span style="color:var(--chrome)">GO</span>
+      <span class="logo-dot" aria-hidden="true"></span>
+    </a>
+
+    <!-- Pill-style section buttons (Obsidian Assembly style) -->
+    <div class="nav-pills" role="list">
+      <a href="#fleet" class="nav-pill" role="listitem">Fleet</a>
+      <span class="nav-pill-divider" aria-hidden="true"></span>
+      <a href="#parts" class="nav-pill" role="listitem">Parts</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="#contact" class="nav-cta" id="navCtaBtn">Send Request</a>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+        <span class="hamburger-label">MENU</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════════════════════════════
+     ZOOM-INTO-CONTAINER WRAPPER  (Hero + Philosophy)
+═══════════════════════════════════════════════════════════ -->
+<div id="zoom-wrapper">
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+
+  <!-- Background -->
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/images/hero_truck.png" alt="Mercedes-Benz Actros on highway at dusk" fetchpriority="high" />
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-overlay-bottom" aria-hidden="true"></div>
+
+  <!-- Particles -->
+  <div id="particles-hero" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      Est. 2010 · Premium Fleet Solutions
+    </div>
+
+    <!-- Floating margin label -->
+    <p class="hero-margin-label" aria-hidden="true">Coordinates Known</p>
+
+    <!-- Editorial serif tagline (Obsidian Assembly style) -->
+    <p class="hero-editorial-line">A Private Fleet for Leaders</p>
+
+    <h1 class="hero-title" id="heroTitle">
+      <!-- Ghost stroke text layer behind -->
+      <span class="hero-title-ghost" aria-hidden="true">BUILT TO<br>DOMINATE<br>THE ROAD</span>
+      <span class="line">BUILT TO</span>
+      <span class="line"><span class="accent">DOMINATE</span></span>
+      <span class="line">THE ROAD</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Where engineering excellence meets relentless power.
+      Explore the finest heavy trucks and precision engineered parts — built for those who lead.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#fleet" class="btn-primary" id="heroExploreBtn">
+        Explore Fleet
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="#parts" class="btn-secondary" id="heroPartsBtn">
+        View Parts
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats" aria-label="Quick stats">
+    <div class="hero-stat">
+      <div class="hero-stat-number">730<span style="font-size:1.5rem">hp</span></div>
+      <div class="hero-stat-label">Peak Power</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">580+</div>
+      <div class="hero-stat-label">Parts Available</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">3</div>
+      <div class="hero-stat-label">Premium Brands</div>
+    </div>
+  </div>
+
+  <!-- Scroll Hint -->
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span class="scroll-hint-text">Scroll to Explore</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+
+  <!-- ─── PHILOSOPHY OVERLAY (appears on zoom-in) ─────────── -->
+  <div class="philosophy-overlay" id="philosophyOverlay" aria-hidden="true">
+    <!-- Dark vignette that deepens as image zooms -->
+    <div class="phil-vignette"></div>
+
+    <div class="philosophy-inner">
+      <!-- Left column: heading -->
+      <div class="phil-left">
+        <span class="phil-eyebrow">Our Philosophy</span>
+        <h2 class="phil-title">
+          Power Is<br />
+          <em>Never</em><br />
+          An Accident
+        </h2>
+        <p class="phil-body">
+          Every truck in our fleet is a testament to decades of
+          engineering mastery. We partner exclusively with the world's
+          elite manufacturers to deliver machines that command respect.
+        </p>
+        <a href="#fleet" class="phil-cta">Explore the Fleet →</a>
+      </div>
+
+      <!-- Right column: pillars -->
+      <div class="phil-right">
+        <div class="phil-pillar">
+          <div class="phil-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <div class="phil-pillar-name">Raw Power</div>
+            <div class="phil-pillar-text">Up to 730 hp · 3550 Nm torque</div>
+          </div>
+        </div>
+        <div class="phil-pillar">
+          <div class="phil-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 21 12"/></svg>
+          </div>
+          <div>
+            <div class="phil-pillar-name">Precision Craft</div>
+            <div class="phil-pillar-text">0.01 mm tolerances · Zero defects</div>
+          </div>
+        </div>
+        <div class="phil-pillar">
+          <div class="phil-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="phil-pillar-name">Elite Safety</div>
+            <div class="phil-pillar-text">5-star rated · Advanced driver assist</div>
+          </div>
+        </div>
+        <div class="phil-pillar">
+          <div class="phil-pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="phil-pillar-name">Global Reach</div>
+            <div class="phil-pillar-text">Parts shipped to 85+ countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /philosophy-overlay -->
+
+</section>
+</div><!-- /zoom-wrapper -->
+
+<!-- ════════════════════════════════════════════════════════
+     BRAND STORY — After zoom unpin
+═══════════════════════════════════════════════════════════ -->
+<section class="brand-story" id="story" aria-labelledby="storyTitle">
+  <div class="brand-story-grid">
+
+    <div class="story-text">
+      <p class="story-label" aria-hidden="true">By The Numbers</p>
+      <h2 class="story-title" id="storyTitle">
+        Trusted By<br /><span>Industry</span><br />Leaders
+      </h2>
+      <p class="story-body reveal">
+        From the chrome-kissed grille of an Actros to the thundering V8 heart of a Scania R730,
+        each vehicle is a rolling monument to what happens when precision meets ambition.
+        Over 2,400 units delivered. Zero recalls.
+      </p>
+      <p class="story-body reveal reveal-delay-1">
+        Our global parts network ensures you're never more than 48 hours away from
+        any component, anywhere in the world.
+      </p>
+    </div>
+
+    <div class="story-image-wrap">
+      <div class="story-image-main">
+        <img src="assets/images/truck_interior.png" alt="Premium truck interior cockpit" loading="lazy" />
+      </div>
+      <div class="story-image-border" aria-hidden="true"></div>
+      <div class="story-float-card" aria-label="Customer satisfaction stat">
+        <div class="float-card-number">98%</div>
+        <div>
+          <div class="pillar-name" style="font-size:0.75rem;">Satisfaction</div>
+          <div class="float-card-label">Across 2,400+ clients</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FLEET SHOWCASE
+═══════════════════════════════════════════════════════════ -->
+<section class="fleet" id="fleet" aria-labelledby="fleetTitle">
+
+  <div class="section-header">
+    <span class="section-margin-label" aria-hidden="true">01 / Fleet</span>
+    <p class="section-eyebrow" aria-hidden="true">Premium Selection</p>
+    <h2 class="section-title" id="fleetTitle">OUR PREMIUM FLEET</h2>
+    <p class="section-subtitle">Three iconic marques. One uncompromising standard of excellence.</p>
+  </div>
+
+  <div class="fleet-track-wrap">
+    <div class="fleet-track" id="fleetTrack" role="list">
+
+      <!-- Mercedes Actros -->
+      <article class="truck-card" role="listitem">
+        <div class="truck-card-image">
+          <img src="assets/images/hero_truck.png" alt="Mercedes-Benz Actros heavy truck" loading="lazy" />
+          <div class="truck-card-overlay" aria-hidden="true"></div>
+          <span class="truck-card-badge">Best Seller</span>
+        </div>
+        <div class="truck-card-body">
+          <p class="truck-brand">Mercedes-Benz</p>
+          <h3 class="truck-name">Actros 1863 LS</h3>
+          <div class="truck-specs" aria-label="Specifications">
+            <div class="truck-spec">
+              <div class="truck-spec-value">630 hp</div>
+              <div class="truck-spec-key">Power</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">3000 Nm</div>
+              <div class="truck-spec-key">Torque</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">44T</div>
+              <div class="truck-spec-key">GVW</div>
+            </div>
+          </div>
+          <div class="truck-card-footer">
+            <div class="truck-price">From <span>₹1.85 Cr</span></div>
+            <button class="btn-card" id="mercedesViewBtn">View Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Volvo FH16 -->
+      <article class="truck-card" role="listitem">
+        <div class="truck-card-image">
+          <img src="assets/images/volvo_truck.png" alt="Volvo FH16 heavy truck" loading="lazy" />
+          <div class="truck-card-overlay" aria-hidden="true"></div>
+          <span class="truck-card-badge">Top Rated</span>
+        </div>
+        <div class="truck-card-body">
+          <p class="truck-brand">Volvo Trucks</p>
+          <h3 class="truck-name">FH16 750</h3>
+          <div class="truck-specs" aria-label="Specifications">
+            <div class="truck-spec">
+              <div class="truck-spec-value">750 hp</div>
+              <div class="truck-spec-key">Power</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">3550 Nm</div>
+              <div class="truck-spec-key">Torque</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">50T</div>
+              <div class="truck-spec-key">GVW</div>
+            </div>
+          </div>
+          <div class="truck-card-footer">
+            <div class="truck-price">From <span>₹2.10 Cr</span></div>
+            <button class="btn-card" id="volvoViewBtn">View Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Scania R730 -->
+      <article class="truck-card" role="listitem">
+        <div class="truck-card-image">
+          <img src="assets/images/scania_truck.png" alt="Scania R730 V8 heavy truck" loading="lazy" />
+          <div class="truck-card-overlay" aria-hidden="true"></div>
+          <span class="truck-card-badge">Most Powerful</span>
+        </div>
+        <div class="truck-card-body">
+          <p class="truck-brand">Scania</p>
+          <h3 class="truck-name">R730 V8</h3>
+          <div class="truck-specs" aria-label="Specifications">
+            <div class="truck-spec">
+              <div class="truck-spec-value">730 hp</div>
+              <div class="truck-spec-key">Power</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">3500 Nm</div>
+              <div class="truck-spec-key">Torque</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">48T</div>
+              <div class="truck-spec-key">GVW</div>
+            </div>
+          </div>
+          <div class="truck-card-footer">
+            <div class="truck-price">From <span>₹2.40 Cr</span></div>
+            <button class="btn-card" id="scaniaViewBtn">View Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercedes Actros Longhaul -->
+      <article class="truck-card" role="listitem">
+        <div class="truck-card-image">
+          <img src="assets/images/mercedes_hero.png" alt="Mercedes-Benz Actros long haul truck" loading="lazy" />
+          <div class="truck-card-overlay" aria-hidden="true"></div>
+          <span class="truck-card-badge">Long Haul</span>
+        </div>
+        <div class="truck-card-body">
+          <p class="truck-brand">Mercedes-Benz</p>
+          <h3 class="truck-name">Actros 2548 XL</h3>
+          <div class="truck-specs" aria-label="Specifications">
+            <div class="truck-spec">
+              <div class="truck-spec-value">476 hp</div>
+              <div class="truck-spec-key">Power</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">2400 Nm</div>
+              <div class="truck-spec-key">Torque</div>
+            </div>
+            <div class="truck-spec">
+              <div class="truck-spec-value">40T</div>
+              <div class="truck-spec-key">GVW</div>
+            </div>
+          </div>
+          <div class="truck-card-footer">
+            <div class="truck-price">From <span>₹1.55 Cr</span></div>
+            <button class="btn-card" id="mercedesXlBtn">View Details</button>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /fleet-track -->
+  </div>
+
+  <!-- Nav Arrows -->
+  <div class="fleet-nav">
+    <button class="fleet-nav-btn" id="fleetPrev" aria-label="Previous trucks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="fleet-nav-btn" id="fleetNext" aria-label="Next trucks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PARALLAX DRIVING SCENE
+═══════════════════════════════════════════════════════════ -->
+<div class="parallax-scene" aria-hidden="true">
+  <div class="parallax-bg">
+    <img src="assets/images/aerial_highway.png" alt="Aerial view of truck convoy on mountain highway" loading="lazy" />
+  </div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content">
+    <p class="parallax-quote">
+      "Every mile is a statement.<br />Every load, a <em>legacy</em>."
+    </p>
+    <p class="parallax-attribution">— The TruckGo Manifesto</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     PARTS & ACCESSORIES
+═══════════════════════════════════════════════════════════ -->
+<section class="parts" id="parts" aria-labelledby="partsTitle">
+
+  <div class="section-header" style="margin-bottom: var(--space-2xl);">
+    <span class="section-margin-label" aria-hidden="true">02 / Parts</span>
+    <p class="section-eyebrow" aria-hidden="true">580+ Components</p>
+    <h2 class="section-title" id="partsTitle">PRECISION PARTS</h2>
+    <p class="section-subtitle">Every component engineered to the same exacting standard as the trucks themselves.</p>
+  </div>
+
+  <div class="parts-bento" aria-label="Parts categories">
+
+    <!-- Featured Card -->
+    <article class="part-card featured" id="enginePartCard">
+      <div class="part-card-image">
+        <img src="assets/images/engine_parts.png" alt="Premium truck diesel engine components" loading="lazy" />
+        <div class="part-card-image-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="part-card-body">
+        <p class="part-category">Powertrain</p>
+        <h3 class="part-name">Advanced Engine Systems</h3>
+        <p class="part-desc">
+          Complete powertrain solutions — from turbocharger kits to full engine rebuild packages.
+          Compatible with Mercedes OM 471, Volvo D16, and Scania DC16 engines.
+        </p>
+        <div class="part-footer">
+          <div class="part-price">From ₹28,000</div>
+          <div class="part-availability">
+            <span class="part-availability-dot" aria-hidden="true"></span>
+            In Stock
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Suspension Card -->
+    <article class="part-card" id="suspensionPartCard">
+      <div class="part-card-image">
+        <img src="assets/images/hero_truck.png" alt="Truck suspension kit" loading="lazy" style="object-position: bottom;" />
+        <div class="part-card-image-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="part-card-body">
+        <p class="part-category">Suspension</p>
+        <h3 class="part-name">Air Suspension Kits</h3>
+        <div class="part-footer">
+          <div class="part-price">From ₹11,500</div>
+          <div class="part-availability">
+            <span class="part-availability-dot" aria-hidden="true"></span>
+            In Stock
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Aero Card -->
+    <article class="part-card" id="aeroPartCard">
+      <div class="part-card-image">
+        <img src="assets/images/mercedes_hero.png" alt="Aerodynamic truck accessories" loading="lazy" />
+        <div class="part-card-image-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="part-card-body">
+        <p class="part-category">Aerodynamics</p>
+        <h3 class="part-name">Aero Body Packages</h3>
+        <div class="part-footer">
+          <div class="part-price">From ₹34,000</div>
+          <div class="part-availability">
+            <span class="part-availability-dot" aria-hidden="true"></span>
+            In Stock
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- LED Lighting Card -->
+    <article class="part-card" id="lightingPartCard">
+      <div class="part-card-image">
+        <img src="assets/images/scania_truck.png" alt="Premium truck LED lighting" loading="lazy" />
+        <div class="part-card-image-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="part-card-body">
+        <p class="part-category">Lighting</p>
+        <h3 class="part-name">LED Light Bars &amp; Arrays</h3>
+        <div class="part-footer">
+          <div class="part-price">From ₹6,200</div>
+          <div class="part-availability">
+            <span class="part-availability-dot" aria-hidden="true"></span>
+            In Stock
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Wheels Card -->
+    <article class="part-card" id="wheelsPartCard">
+      <div class="part-card-image">
+        <img src="assets/images/volvo_truck.png" alt="Truck alloy wheels" loading="lazy" style="object-position: center bottom;" />
+        <div class="part-card-image-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="part-card-body">
+        <p class="part-category">Wheels &amp; Tyres</p>
+        <h3 class="part-name">Forged Alloy Wheel Systems</h3>
+        <div class="part-footer">
+          <div class="part-price">From ₹18,400</div>
+          <div class="part-availability">
+            <span class="part-availability-dot" aria-hidden="true"></span>
+            In Stock
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /parts-bento -->
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TECH SPECS SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="specs" id="specs" aria-labelledby="specsTitle">
+  <div class="specs-inner">
+
+    <!-- Image -->
+    <div class="specs-image">
+      <img src="assets/images/truck_interior.png" alt="Premium truck cockpit and dashboard" loading="lazy" />
+      <div class="specs-image-overlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- Spec HUD -->
+    <div>
+      <div class="section-header" style="text-align:left; padding:0; margin-bottom:var(--space-2xl);">
+        <p class="section-eyebrow" style="justify-content:flex-start;" aria-hidden="true">Flagship Spec</p>
+        <h2 class="section-title" id="specsTitle" style="font-size:clamp(2rem,4vw,3.5rem);">SCANIA R730 V8<br/>BY THE NUMBERS</h2>
+      </div>
+
+      <div class="specs-hud" role="list">
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">Max Power</p>
+          <div class="spec-hud-number">730 <span class="spec-hud-unit">hp</span></div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="95%"></div></div>
+        </div>
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">Peak Torque</p>
+          <div class="spec-hud-number">3500 <span class="spec-hud-unit">Nm</span></div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="90%"></div></div>
+        </div>
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">Top Speed</p>
+          <div class="spec-hud-number">140 <span class="spec-hud-unit">km/h</span></div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="70%"></div></div>
+        </div>
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">GVW Rating</p>
+          <div class="spec-hud-number">48 <span class="spec-hud-unit">T</span></div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="80%"></div></div>
+        </div>
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">Engine</p>
+          <div class="spec-hud-number" style="font-size:1.8rem;">V8</div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="100%"></div></div>
+        </div>
+
+        <div class="spec-hud-item" role="listitem">
+          <p class="spec-hud-label">Displacement</p>
+          <div class="spec-hud-number">16.4<span class="spec-hud-unit">L</span></div>
+          <div class="spec-hud-bar"><div class="spec-hud-fill" data-width="88%"></div></div>
+        </div>
+
+      </div><!-- /specs-hud -->
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     STATS COUNTER
+═══════════════════════════════════════════════════════════ -->
+<section class="stats" aria-label="Company achievements">
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-number" data-count="2400" data-suffix="+">0+</div>
+      <div class="stat-label">Trucks Delivered</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number" data-count="580" data-suffix="+">0+</div>
+      <div class="stat-label">Parts &amp; Accessories</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number" data-count="85" data-suffix="+">0+</div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number" data-count="15" data-suffix="yr">0yr</div>
+      <div class="stat-label">Industry Experience</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     GALLERY MARQUEE
+═══════════════════════════════════════════════════════════ -->
+<section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+  <div class="section-header" style="margin-bottom:var(--space-2xl);">
+    <p class="section-eyebrow" aria-hidden="true">Visual Chronicle</p>
+    <h2 class="section-title" id="galleryTitle">THE FLEET IN ACTION</h2>
+  </div>
+
+  <!-- Row 1 -->
+  <div class="gallery-marquee-wrap" aria-hidden="true">
+    <div class="gallery-marquee" id="marquee1">
+      <!-- Original set -->
+      <div class="gallery-item"><img src="assets/images/hero_truck.png" alt="Mercedes Actros on highway" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/volvo_truck.png" alt="Volvo FH16 side view" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/scania_truck.png" alt="Scania R730 front view" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/aerial_highway.png" alt="Convoy aerial shot" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/mercedes_hero.png" alt="Mercedes hero shot" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="gallery-item"><img src="assets/images/hero_truck.png" alt="Mercedes Actros on highway" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/volvo_truck.png" alt="Volvo FH16 side view" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/scania_truck.png" alt="Scania R730 front view" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/aerial_highway.png" alt="Convoy aerial shot" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/mercedes_hero.png" alt="Mercedes hero shot" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+    </div>
+  </div>
+
+  <!-- Row 2 (Reverse) -->
+  <div class="gallery-marquee-wrap" aria-hidden="true">
+    <div class="gallery-marquee gallery-marquee-reverse" id="marquee2">
+      <div class="gallery-item"><img src="assets/images/truck_interior.png" alt="Truck premium interior" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/engine_parts.png" alt="Engine parts" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/scania_truck.png" alt="Scania V8 power" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/volvo_truck.png" alt="Volvo FH16 night" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/aerial_highway.png" alt="Mountain convoy" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <!-- Duplicate -->
+      <div class="gallery-item"><img src="assets/images/truck_interior.png" alt="Truck premium interior" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/engine_parts.png" alt="Engine parts" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/scania_truck.png" alt="Scania V8 power" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/volvo_truck.png" alt="Volvo FH16 night" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+      <div class="gallery-item"><img src="assets/images/aerial_highway.png" alt="Mountain convoy" loading="lazy" /><div class="gallery-item-overlay"></div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<section class="testimonials" aria-labelledby="testimonialsTitle">
+
+  <div class="section-header">
+    <span class="section-margin-label" aria-hidden="true">04 / Voices</span>
+    <p class="section-eyebrow" aria-hidden="true">Client Voices</p>
+    <h2 class="section-title" id="testimonialsTitle">WHAT LEADERS SAY</h2>
+  </div>
+
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars" aria-label="5 star rating">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">
+        "The Scania R730 we sourced through TruckGo has transformed our long-haul operations.
+        The power, reliability, and the sheer presence on the road — nothing compares."
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar" aria-hidden="true">RK</div>
+        <div>
+          <div class="author-name">Rajesh Khanna</div>
+          <div class="author-company">Director, TransIndia Logistics</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars" aria-label="5 star rating">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">
+        "We've purchased 12 Mercedes Actros units through TruckGo. The parts availability and
+        after-sale support is world-class. Our fleet uptime has never been higher."
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar" aria-hidden="true">SP</div>
+        <div>
+          <div class="author-name">Suresh Patel</div>
+          <div class="author-company">CEO, SP Fleet Solutions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars" aria-label="5 star rating">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="testimonial-text">
+        "The Volvo FH16 750 is a masterpiece. TruckGo made the entire process seamless —
+        from spec consultation to delivery. Truly a premium experience from start to finish."
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar" aria-hidden="true">AM</div>
+        <div>
+          <div class="author-name">Amit Mehra</div>
+          <div class="author-company">Operations Head, NorthStar Transport</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CONTACT / CTA SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <div class="contact-inner">
+
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:var(--space-lg);" aria-hidden="true">
+      Ready to Lead?
+    </div>
+    <h2 class="contact-title" id="contactTitle">
+      START YOUR<br /><span>JOURNEY</span>
+    </h2>
+    <p class="contact-subtitle">
+      Talk to our fleet specialists. Whether you're outfitting a single truck or
+      a full enterprise fleet, we deliver solutions as powerful as the machines we represent.
+    </p>
+
+    <form class="contact-form" id="contactForm" novalidate aria-label="Enquiry form">
+
+      <div class="form-group">
+        <label class="form-label" for="contactName">Full Name</label>
+        <input class="form-input" type="text" id="contactName" name="name" placeholder="John Smith" required autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactEmail">Email Address</label>
+        <input class="form-input" type="email" id="contactEmail" name="email" placeholder="john@company.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactPhone">Phone Number</label>
+        <input class="form-input" type="tel" id="contactPhone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactInterest">Interested In</label>
+        <select class="form-select" id="contactInterest" name="interest">
+          <option value="">Select a product</option>
+          <option value="mercedes">Mercedes-Benz Actros</option>
+          <option value="volvo">Volvo FH16</option>
+          <option value="scania">Scania R730</option>
+          <option value="parts">Parts &amp; Accessories</option>
+          <option value="fleet">Full Fleet Package</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label class="form-label" for="contactMessage">Message</label>
+        <textarea class="form-textarea" id="contactMessage" name="message" placeholder="Tell us about your fleet requirements..." rows="4"></textarea>
+      </div>
+
+      <div class="form-group full">
+        <button type="submit" class="contact-submit" id="contactSubmitBtn">
+          Send Enquiry →
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo">TRUCKGO</div>
+      <p class="footer-tagline">
+        The world's most powerful trucks and precision engineered parts,
+        curated for those who command the road without compromise.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-btn" aria-label="Twitter / X">𝕏</a>
+        <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+        <a href="#" class="social-btn" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+
+    <!-- Fleet Links -->
+    <div>
+      <p class="footer-col-title">Fleet</p>
+      <ul class="footer-links" role="list">
+        <li><a href="#fleet">Mercedes Actros</a></li>
+        <li><a href="#fleet">Volvo FH16</a></li>
+        <li><a href="#fleet">Scania R730</a></li>
+        <li><a href="#fleet">Compare Models</a></li>
+        <li><a href="#fleet">Finance Options</a></li>
+      </ul>
+    </div>
+
+    <!-- Parts Links -->
+    <div>
+      <p class="footer-col-title">Parts</p>
+      <ul class="footer-links" role="list">
+        <li><a href="#parts">Engine Systems</a></li>
+        <li><a href="#parts">Suspension</a></li>
+        <li><a href="#parts">Aerodynamics</a></li>
+        <li><a href="#parts">LED Lighting</a></li>
+        <li><a href="#parts">Wheel Systems</a></li>
+      </ul>
+    </div>
+
+    <!-- Company Links -->
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links" role="list">
+        <li><a href="#story">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Media Kit</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 TruckGo. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="js/particles.js"></script>
+<script src="js/parallax.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cursor.js"></script>
+
+</body>
+</html>
